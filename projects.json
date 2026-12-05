@@ -73,37 +73,5 @@
       "screenshot": "null",
       "url": "https://github.com/rgocal/SpareChange"
     }
-  ],
-  "Deprecated": [
-    {
-      "label": "Sapphire Launcher",
-      "description": "My first custom launcher based on AOSP by Slim Roms. It was launched in 2015 and later unpublished to be upgraded with a pixal launcher clone.",
-      "screenshot": "null",
-      "url": "null"
-    },
-    {
-      "label": "Sapphyx Launcher",
-      "description": "Launched in 2017, Sapphyx Launcher was my first launched that was based on Google Pixel Launcher port to the public and offered an array of cool new features and customization. This project had taught me that it was becoming really difficult to based projects on another source and we should start look at build from the ground up.",
-      "screenshot": "null",
-      "url": "null"
-    },
-    {
-      "label": "GCA Launcher",
-      "description": "Gocal's Custom Android Launcher. Launched in late 2018, retired in 2021 for deprecation reasons. Currently in the pipeline to make a full return someday.",
-      "screenshot": "null",
-      "url": "null"
-    },
-     {
-      "label": "Drywall",
-      "description": "My own take on a wallpaper provider and manager.",
-      "screenshot": "null",
-      "url": "null"
-    },
-    {
-      "label": "Zram Settings",
-      "description": "A lite weight app i reflected classes withen the device and allowed users to toggle some hidden settings inside older devices.",
-      "screenshot": "null",
-      "url": "null"
-    }
   ]
 }
