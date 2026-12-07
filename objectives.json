@@ -2,34 +2,34 @@
   "enabled": true,
   "items": [
   {
-      "label": "GocalSD Mobile",
-      "description": "Now Available, Download now to keep tabs on blogs, vidocs and upcoming projects!",
+      "label": "GocalSD Mobile Uodate",
+      "description": "I am working on a new update that works alongside our new portfolio update. New interactive stats and charts coming to mobile! You can now download GSD Mobile from our socials page!",
       "startingYear": 2026,
-      "expectedReleaseYear": 2026
+      "expectedReleaseYear": 2027
     },
    {
       "label": "Project Drosera",
-      "description": "A modern take on an android launcher tailed to xbox, cloud, remote play and steam gamers. Designed for Android TV, Tablets and Handhelds powered by android!",
+      "description": "A launcher tailored to gamers for handhelds, tablets and android tv devices. ",
       "startingYear": 2023,
       "expectedReleaseYear": 2027
     },
     {
-      "label": "GCA Launcher reboot",
-      "description": "More news to come...",
+      "label": "GCA Launcher V3",
+      "description": "Open Beta now available on Google Play!",
       "startingYear": 2018,
       "expectedReleaseYear": 2027
     },
     {
-      "label": "GMA Launcher",
-      "description": "More news to come...",
-      "startingYear": 2018,
-      "expectedReleaseYear": 2027
-    },
-    {
-      "label": "Gocal's Pantry App",
-      "description": "A new kind of budgeting app and pantry app!",
+      "label": "Project Bionx",
+      "description": "15 years ago, it was a custom rom. In 2027 it will become a FOSS Application. (Free of Suspicious Software / Free and Open Source Software) More news to come in 2027 about this Launcher project.",
       "startingYear": 2026,
-      "expectedReleaseYear": 2026
+      "expectedReleaseYear": 2027
+    },
+    {
+      "label": "Grocery App",
+      "description": "I will be officially launching my grocery app! A new update will be published before the end of the year to start 2027 with a new official launch. Join the open beta now to get a discounted founders license! Pantry Pilot on Google Play!",
+      "startingYear": 2026,
+      "expectedReleaseYear": 2027
     }
   ]
 }
