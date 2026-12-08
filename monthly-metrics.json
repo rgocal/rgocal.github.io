@@ -47,15 +47,15 @@
     },
     {
       "month": "2026-12",
-      "timestamp": "2026-12-08T20:57:31.804Z",
+      "timestamp": "2026-12-08T21:03:24.307Z",
       "totalDownloads": "0",
       "totalDownloadsExact": 0,
       "overallRating": 3.3,
       "numberOfApps": 6,
-      "totalReviews": 24333359451134940000,
+      "totalReviews": 23743688904688062000,
       "monthOverMonthDownloadChange": "-100.00",
       "monthOverMonthRatingChange": "-0.80"
     }
   ],
-  "lastUpdated": "2026-12-08T20:57:31.804Z"
+  "lastUpdated": "2026-12-08T21:03:24.307Z"
 }
