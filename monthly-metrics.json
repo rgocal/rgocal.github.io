@@ -44,7 +44,18 @@
       "totalReviews": 931,
       "monthOverMonthDownloadChange": null,
       "monthOverMonthRatingChange": null
+    },
+    {
+      "month": "2026-12",
+      "timestamp": "2026-12-08T20:57:31.804Z",
+      "totalDownloads": "0",
+      "totalDownloadsExact": 0,
+      "overallRating": 3.3,
+      "numberOfApps": 6,
+      "totalReviews": 24333359451134940000,
+      "monthOverMonthDownloadChange": "-100.00",
+      "monthOverMonthRatingChange": "-0.80"
     }
   ],
-  "lastUpdated": "2025-01-01T00:00:00Z"
+  "lastUpdated": "2026-12-08T20:57:31.804Z"
 }
