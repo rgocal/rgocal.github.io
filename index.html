@@ -630,7 +630,7 @@
     .nav-item:hover .nav-link::after,.nav-item:focus-within .nav-link::after{transform:rotate(180deg)}
     .nav-sheet{position:fixed;left:0;right:0;top:81px;width:100vw;min-height:258px;padding:28px max(24px, calc((100vw - 1200px) / 2));display:grid;grid-template-columns:minmax(210px,1.05fr) repeat(3,minmax(150px,1fr));align-content:start;gap:14px 28px;border:0;border-bottom:1px solid var(--outline-variant);border-radius:0 0 28px 28px;background:var(--surface);box-shadow:0 16px 36px var(--scrim);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease;z-index:80}
     .nav-item:hover .nav-sheet,.nav-item:focus-within .nav-sheet{opacity:1;visibility:visible;transform:translateY(0)}
-    .nav-sheet-title{grid-row:span 4;display:flex;flex-direction:column;justify-content:center;min-height:194px;padding:24px;border-radius:24px;background:linear-gradient(145deg,var(--primary-container),var,--surface-container));color:var(--on-primary-container);font-size:22px;font-weight:750;letter-spacing:-.02em;text-transform:none}
+    .nav-sheet-title{grid-row:span 4;display:flex;flex-direction:column;justify-content:center;min-height:194px;padding:24px;border-radius:24px;background:linear-gradient(145deg,var(--primary-container),var(--surface-container));color:var(--on-primary-container);font-size:22px;font-weight:750;letter-spacing:-.02em;text-transform:none}
     .nav-sheet-title::before{content:'✦';display:grid;place-items:center;width:56px;height:56px;margin-bottom:20px;border-radius:18px;background:var(--primary);color:var(--on-primary);font-size:28px}
     .nav-sheet-title::after{content:'Click the toolbar label to view more information';display:block;margin-top:8px;color:var(--on-primary-container);font-size:13px;font-weight:500;letter-spacing:0}
     .google-play-sheet .play-apps-shortcuts{grid-column:2 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -653,7 +653,7 @@
     .route-link:hover,.route-link:focus-visible{border-color:var(--primary);background:var(--primary-container);color:var(--on-primary-container);outline:none}
     .route-link span{font-size:24px}
     .play-page{padding:42px 0 72px}
-    .play-page-header{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px;padding:clamp(28px,5vw,56px);border-radius:32px;background:linear-gradient(135deg,var(--primary-container),var,--surface-container));color:var(--on-primary-container)}
+    .play-page-header{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px;padding:clamp(28px,5vw,56px);border-radius:32px;background:linear-gradient(135deg,var(--primary-container),var(--surface-container));color:var(--on-primary-container)}
     .play-page-header h1{margin:0 0 10px;color:var(--on-primary-container);font-size:clamp(40px,6vw,68px);letter-spacing:-.05em}
     .play-page-header p{max-width:680px;margin:0;color:var(--on-primary-container);font-size:18px}
     .play-page-header .btn{flex:0 0 auto;background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:700}
@@ -828,8 +828,84 @@
     @media (max-width:680px){
       .site .container{padding-left:16px;padding-right:16px}.nav{display:grid;grid-template-columns:1fr auto;gap:8px}.nav .actions{grid-column:1 / -1;display:flex}.nav-item{flex:0 0 auto}.nav-sheet{top:120px;left:16px;right:16px;width:auto;min-height:0;grid-template-columns:1fr;padding:16px;border-radius:20px}.nav-sheet-title{grid-row:auto;min-height:0;padding:16px;border-radius:16px}.nav-sheet-title::before{width:42px;height:42px;margin-bottom:10px;font-size:21px}.nav-sheet a{min-height:58px}.google-play-sheet .play-apps-shortcuts,.play-apps-status{grid-column:auto;grid-template-columns:1fr}.nav-link{font-size:14px;padding:0 10px}.hero{padding:22px;border-radius:24px}.route-hero{margin-top:24px;border-radius:24px}.play-page{padding-top:24px}.play-page-header{align-items:flex-start;flex-direction:column;border-radius:24px}.play-app-grid{grid-template-columns:1fr}.play-app-card{grid-template-columns:56px 1fr}.play-app-icon{width:56px;height:56px;border-radius:16px}.play-app-actions{grid-column:2;display:flex;flex-direction:row;flex-wrap:wrap;justify-self:start}.play-app-actions .btn{justify-self:start}.play-app-preview{width:auto}.play-app-preview-images{grid-template-columns:1.4fr repeat(2,1fr);grid-auto-rows:72px}.blog-page{padding-top:24px}.blog-page-header{align-items:flex-start;flex-direction:column;border-radius:24px}.blog-post-grid{grid-template-columns:1fr}.blog-post-card:first-child{grid-column:auto;display:flex}.blog-post-card:first-child img{height:220px;min-height:0}.video-page{padding-top:24px}.video-page-header{align-items:flex-start;flex-direction:column;border-radius:24px}.video-grid{grid-template-columns:1fr}.social-page{padding-top:24px}.social-page-header{align-items:flex-start;flex-direction:column;border-radius:24px}.social-grid{grid-template-columns:1fr}.gsd-mobile-section{grid-template-columns:1fr;padding:22px}.gsd-mobile-art{min-height:140px}.articles-page{padding-top:24px}.articles-page-header{align-items:flex-start;flex-direction:column;border-radius:24px}.articles-page-grid{grid-template-columns:1fr}.resume-page{padding-top:24px}.resume-page-header{align-items:flex-start;flex-direction:column;border-radius:24px}.resume-focus-grid,.resume-doc-grid{grid-template-columns:1fr}.resume-sheet-documents{grid-column:auto;grid-template-columns:1fr}.resume-sheet-preview-panel{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;height:300px}.downloads-page{padding-top:24px}.downloads-page-header{align-items:flex-start;flex-direction:column;border-radius:24px}.downloads-directory-grid{grid-template-columns:1fr}.downloads-page-file{grid-template-columns:1fr}.downloads-page-file .btn{justify-self:start}.ongoing-panel ul{grid-template-columns:1fr}
     }
-    @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
-  </style>
+      @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+      /* APP IMPACT DASHBOARD - Material Design 3 */
+      .app-impact-section{margin:48px 0 24px;padding:clamp(28px,6vw,56px);border-radius:32px;background:linear-gradient(135deg,var(--primary-container),var(--surface-container))}
+      .app-impact-header h2{color:var(--on-primary-container);margin:0 0 8px}
+      .app-impact-header p{color:var(--on-primary-container);max-width:600px;margin:0}
+      .dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin:32px 0}
+
+      /* Dashboard Cards */
+      .dashboard-card{position:relative;padding:24px;border-radius:24px;background:var(--surface-container);border:1px solid var(--outline-variant);box-shadow:0 2px 8px var(--scrim);overflow:hidden}
+      .dashboard-card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(170,199,255,.1) 0%,rgba(170,199,255,0) 100%);pointer-events:none}
+      .card-content{position:relative;z-index:1}
+
+      /* Downloads Card */
+      .downloads-card .card-metric{margin-bottom:24px}
+      .metric-value{font-size:clamp(32px,8vw,56px);font-weight:800;letter-spacing:-.02em;color:var(--on-surface);line-height:1;margin-bottom:4px;animation:slideInUp .6s cubic-bezier(.34,.69,.78,1) .1s both}
+      .metric-label{color:var(--on-surface-variant);font-weight:500;font-size:14px}
+
+      .card-milestone{padding-top:20px;border-top:1px solid var(--outline-variant)}
+      .milestone-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+      .milestone-text{display:flex;flex-direction:column;gap:4px}
+      .next-target-label{color:var(--on-surface-variant);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+      .next-target-value{color:var(--primary);font-weight:700;font-size:16px}
+      .trophy-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--on-surface);background:var(--primary-container);padding:6px 12px;border-radius:16px;white-space:nowrap;animation:slideInRight .6s cubic-bezier(.34,.69,.78,1) .2s both}
+
+      .progress-bar-container{margin-top:12px;height:8px;border-radius:4px;background:var(--surface);overflow:hidden}
+      .progress-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-container));border-radius:4px;width:0;transition:width .6s cubic-bezier(.34,.69,.78,1) .3s;box-shadow:0 0 16px rgba(170,199,255,.4)}
+
+      /* Rating Card */
+      .rating-card .card-content{display:flex;flex-direction:column;gap:16px}
+      .rating-top{display:flex;align-items:flex-start;gap:16px}
+      .rating-value{font-size:clamp(48px,12vw,72px);font-weight:800;letter-spacing:-.03em;color:var(--on-surface);line-height:1;animation:slideInUp .6s cubic-bezier(.34,.69,.78,1) .1s both}
+      .rating-stars{display:flex;gap:2px;height:clamp(28px,6vw,36px);line-height:1;animation:slideInDown .6s cubic-bezier(.34,.69,.78,1) .2s both;align-items:center}
+      .star{display:inline-flex;align-items:center;justify-content:center;width:1.1em;height:1.1em;font-size:inherit}
+      .star-filled{color:var(--primary);font-weight:900}
+      .star-half{background:linear-gradient(90deg,var(--primary) 50%,var(--outline-variant) 50%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
+      .star-empty{color:var(--outline-variant);font-weight:900}
+      .rating-info{margin-top:8px}
+      .rating-label{color:var(--on-surface-variant);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+      .rating-outof{color:var(--on-surface);font-weight:700;font-size:16px}
+
+      .rating-bar-container{margin:12px 0;height:8px;border-radius:4px;background:var(--surface);overflow:hidden}
+      .rating-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-container));border-radius:4px;width:0;transition:width .6s cubic-bezier(.34,.69,.78,1) .3s;box-shadow:0 0 16px rgba(47,122,247,.3)}
+
+      .rating-details{color:var(--on-surface-variant);font-size:13px;font-weight:500;padding-top:12px;border-top:1px solid var(--outline-variant)}
+
+      /* Monthly Metrics */
+      .monthly-metrics-section{margin-top:40px;padding-top:32px;border-top:1px solid var(--outline-variant)}
+      .section-subtitle{color:var(--on-primary-container);font-size:20px;font-weight:700;margin:0 0 16px;letter-spacing:-.02em}
+      .monthly-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+
+      .monthly-card{padding:20px;border-radius:20px;background:var(--surface-container);border:1px solid var(--outline-variant);text-align:center;animation:fadeIn .6s ease .4s both}
+      .monthly-label{color:var(--on-surface-variant);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+      .monthly-value{font-size:clamp(28px,6vw,36px);font-weight:800;color:var(--on-surface);letter-spacing:-.02em;margin-bottom:8px;line-height:1}
+      .monthly-change{font-size:13px;font-weight:600;padding:6px 10px;border-radius:12px;display:inline-block;min-width:0}
+      .monthly-change.positive{background:rgba(76,175,80,.15);color:#4caf50}
+      .monthly-change.negative{background:rgba(244,67,54,.15);color:#f44336}
+      .monthly-change.neutral{background:var(--outline-variant);color:var(--on-surface-variant)}
+
+      /* Animations */
+      @keyframes slideInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes slideInRight{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+      @keyframes slideInDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+      /* Responsive */
+      @media (max-width:1024px){.dashboard-grid{grid-template-columns:1fr}.monthly-grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:680px){
+        .app-impact-section{margin:32px 0;padding:20px;border-radius:24px}
+        .dashboard-card{padding:20px;border-radius:20px}
+        .metric-value{font-size:36px}
+        .rating-value{font-size:48px}
+        .trophy-badge{flex-shrink:0}
+        .milestone-row{flex-direction:column;align-items:flex-start;gap:8px}
+        .monthly-grid{grid-template-columns:1fr}
+        .monthly-card{text-align:left}
+      }
+    </style>
 </head>
 
 <body>
@@ -879,6 +955,74 @@
           <img src="https://raw.githubusercontent.com/rgocal/rgocal.github.io/main/avatar.png"
                alt="Portrait of Ryan Gocal" loading="lazy" width="1200" height="1200">
         </picture>
+      </div>
+    </section>
+
+    <!-- APP STORE IMPACT DASHBOARD -->
+    <section id="app-impact" aria-label="App Store Impact &amp; Accomplishments" class="app-impact-section">
+      <div class="app-impact-header">
+        <h2 class="section-title">App Store Impact &amp; Accomplishments</h2>
+        <p class="muted">Combined metrics from published Android apps on Google Play.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- DOWNLOADS CARD -->
+        <div class="dashboard-card downloads-card" aria-label="Total Google Play Downloads">
+          <div class="card-content">
+            <div class="card-metric">
+              <div class="metric-value" id="totalDownloads">0</div>
+              <div class="metric-label">Total Google Play Downloads</div>
+            </div>
+
+            <div class="card-milestone">
+              <div class="milestone-row">
+                <div class="milestone-text">
+                  <span class="next-target-label">Next Target:</span>
+                  <span class="next-target-value" id="nextTarget">500,000 Installs</span>
+                </div>
+                <span class="trophy-badge" aria-label="Portfolio Milestone">🏆 Portfolio Milestone</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RATING CARD -->
+        <div class="dashboard-card rating-card" aria-label="Overall Portfolio Rating">
+          <div class="card-content">
+            <div class="rating-top">
+              <div class="rating-value" id="overallRating">0.0</div>
+              <div class="rating-stars" id="ratingStars" aria-label="Star rating">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="rating-info">
+              <div class="rating-label">Overall Portfolio Rating</div>
+              <div class="rating-outof">out of 5.0</div>
+            </div>
+            <div class="rating-bar-container">
+              <div class="rating-bar" id="ratingBar"></div>
+            </div>
+            <div class="rating-details" id="ratingDetails">Based on 0 reviews across 0 published apps</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MONTHLY METRICS GRID -->
+      <div class="monthly-metrics-section">
+        <h3 class="section-subtitle">Monthly Activity</h3>
+        <div class="monthly-grid">
+          <div class="monthly-card downloads-monthly">
+            <div class="monthly-label">Total Downloads</div>
+            <div class="monthly-value" id="monthlyDownloads">0</div>
+            <div class="monthly-change" id="monthlyDownloadChange"></div>
+          </div>
+          <div class="monthly-card rating-monthly">
+            <div class="monthly-label">Average Rating</div>
+            <div class="monthly-value" id="monthlyRating">0.0</div>
+            <div class="monthly-change" id="monthlyRatingChange"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1895,6 +2039,111 @@ function badgeRow(badges){
       return null;
     }
 
+    // Dashboard initialization
+    async function initializeDashboard() {
+      try {
+        const metricsResponse = await fetch('monthly-metrics.json', { cache: 'no-store' });
+        if (!metricsResponse.ok) {
+          console.warn('monthly-metrics.json not available');
+          return;
+        }
+        const metrics = await metricsResponse.json();
+        if (!metrics.metrics || !Array.isArray(metrics.metrics) || metrics.metrics.length === 0) return;
+        const latestMetric = metrics.metrics[metrics.metrics.length - 1];
+        const targetMilestone = metrics.targetMilestone || 500000;
+        animateNumber('totalDownloads', latestMetric.totalDownloadsExact || 0, 1500);
+        animateNumber('monthlyDownloads', latestMetric.totalDownloadsExact || 0, 1500);
+        const rating = latestMetric.overallRating || 0;
+        const overallEl = document.getElementById('overallRating');
+        if (overallEl) overallEl.textContent = rating.toFixed(1);
+        const monthlyEl = document.getElementById('monthlyRating');
+        if (monthlyEl) monthlyEl.textContent = rating.toFixed(1);
+        updateRatingStars(rating);
+        const progress = Math.min((latestMetric.totalDownloadsExact / targetMilestone) * 100, 100);
+        setTimeout(() => {
+          const bar = document.getElementById('progressBar');
+          if (bar) {
+            bar.style.width = progress + '%';
+            bar.setAttribute('aria-valuenow', Math.round(progress).toString());
+          }
+        }, 500);
+        setTimeout(() => {
+          const ratingBar = document.getElementById('ratingBar');
+          if (ratingBar) {
+            ratingBar.style.width = (rating / 5 * 100) + '%';
+          }
+        }, 500);
+        const nextTargetEl = document.getElementById('nextTarget');
+        if (nextTargetEl) nextTargetEl.textContent = targetMilestone.toLocaleString() + ' Installs';
+        const reviewText = `Based on ${latestMetric.totalReviews?.toLocaleString() || 0} reviews across ${latestMetric.numberOfApps || 0} published app${latestMetric.numberOfApps !== 1 ? 's' : ''}`;
+        const ratingDetailsEl = document.getElementById('ratingDetails');
+        if (ratingDetailsEl) ratingDetailsEl.textContent = reviewText;
+        updateMonthlyChange('monthlyDownloadChange', latestMetric.monthOverMonthDownloadChange, '%');
+        updateMonthlyChange('monthlyRatingChange', latestMetric.monthOverMonthRatingChange, '');
+      } catch (error) {
+        console.error('Error initializing dashboard:', error);
+      }
+    }
+
+    function animateNumber(elementId, targetValue, duration = 2000) {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+      const startTime = Date.now();
+      function update() {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const currentValue = Math.floor(targetValue * progress);
+        element.textContent = currentValue.toLocaleString();
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          element.textContent = targetValue.toLocaleString();
+        }
+      }
+      update();
+    }
+
+    function updateRatingStars(rating) {
+      const fullStars = Math.floor(rating);
+      const hasHalfStar = rating % 1 >= 0.5;
+      const emptyStars = Math.max(0, 5 - fullStars - (hasHalfStar ? 1 : 0));
+
+      let starsHtml = '';
+
+      // Full stars
+      for (let i = 0; i < fullStars; i++) {
+        starsHtml += '<span class="star star-filled">★</span>';
+      }
+
+      // Half star if needed
+      if (hasHalfStar && fullStars < 5) {
+        starsHtml += '<span class="star star-half">★</span>';
+      }
+
+      // Empty stars
+      for (let i = 0; i < emptyStars; i++) {
+        starsHtml += '<span class="star star-empty">★</span>';
+      }
+
+      const starsEl = document.getElementById('ratingStars');
+      if (starsEl) starsEl.innerHTML = starsHtml;
+    }
+
+    function updateMonthlyChange(elementId, change, suffix) {
+      const element = document.getElementById(elementId);
+      if (!element || change === null || change === undefined) {
+        element && (element.innerHTML = '');
+        return;
+      }
+      const changeValue = parseFloat(change);
+      const isPositive = changeValue > 0;
+      const isNegative = changeValue < 0;
+      const className = isPositive ? 'positive' : isNegative ? 'negative' : 'neutral';
+      const icon = isPositive ? '↑' : isNegative ? '↓' : '→';
+      element.className = `monthly-change ${className}`;
+      element.innerHTML = `${icon} ${Math.abs(changeValue).toFixed(1)}${suffix} vs last month`;
+    }
+
     async function hydratePublishedApps(section){
       if (!section) return;
 
@@ -1960,6 +2209,9 @@ function badgeRow(badges){
 
         const publishedSection = sections.find(section => section.name === 'Published Applications');
         await hydratePublishedApps(publishedSection);
+
+        // Initialize dashboard
+        await initializeDashboard();
 
         renderFilterChips();
         render();

@@ -42,9 +42,41 @@ function extractMetadata(html) {
     if (!screenshots.includes(normalized)) screenshots.push(normalized);
   });
 
+  // Extract downloads
+  let downloads = '';
+  let downloadsExact = '';
+  const downloadsMatch = html.match(/(?:Downloads?|Installs?)["\']?\s*[:=\s]*["\']?([0-9MKB+.,]+(?:\s*[MKB])?[+]?)["\']?/i);
+  if (downloadsMatch) {
+    downloads = downloadsMatch[1].trim();
+    // Try to extract exact number if available
+    const exactMatch = downloads.match(/^(\d+(?:[.,]\d{3})*)/);
+    if (exactMatch) {
+      downloadsExact = exactMatch[1].replace(/[.,]/g, '');
+    }
+  }
+
+  // Extract rating
+  let rating = '';
+  const ratingMatch = html.match(/(?:Rating|Stars?)["\']?\s*[:=\s]*["\']?(\d+(?:\.\d+)?)["\']?/i) || 
+                      html.match(/"rating"["\']?\s*[:=\s]*["\']?(\d+(?:\.\d+)?)["\']?/i);
+  if (ratingMatch) {
+    rating = ratingMatch[1];
+  }
+
+  // Extract number of users rated
+  let noOfUsersRated = '';
+  const usersRatedMatch = html.match(/(?:Rating|Reviews?|Ratings?)["\']?\s*[:=\s]*["\']?.*?(\d+(?:[.,]\d{3})*(?:\s*[MKB])?)["\']?/i);
+  if (usersRatedMatch) {
+    noOfUsersRated = usersRatedMatch[1].trim();
+  }
+
   return {
     description,
+    downloads,
+    downloadsExact,
     image: image || screenshots[0] || '',
+    noOfUsersRated,
+    rating,
     screenshots,
     title,
     url: ''
@@ -73,7 +105,11 @@ async function main() {
     } catch (error) {
       metadata[packageName] = {
         description: entry.description || '',
+        downloads: entry.downloads || '',
+        downloadsExact: entry.downloadsExact || '',
         image: entry.screenshot || entry.image || '',
+        noOfUsersRated: entry.noOfUsersRated || '',
+        rating: entry.rating || '',
         screenshots: entry.screenshots || [],
         title: entry.label || '',
         url
