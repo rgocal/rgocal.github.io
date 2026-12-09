@@ -4,18 +4,16 @@
       "label": "Launcher Ops",
       "projectId": "launcher-ops",
       "description": "Manage and Benchmark your favorite launchers in Android.",
-      "screenshot": [
-        "https://play-lh.googleusercontent.com/NLHlUgZbl1mnQXiH3OvjbLc1si29NC9EdGDWBG-itgIh2zaKk9Pw-asMxBADHueh-l8IyTqCvSGjGsA-k81RUw=w2560-h1440-rw"
-      ],
+      "screenshot": "",
       "url": "https://play.google.com/store/apps/details?id=com.flea.gsd.flea",
-      "badges": ["Launcher Manager", "Material Expressive", "License Required", "Data Analysis", "Benchmarking", "Result Sharing"],
+      "badges": ["Launcher Manager", "Subscription", "Data Analysis", "Benchmarking"],
       "packageName": "com.flea.gsd.flea"
     },
     {
       "label": "Launchers Quick Tile",
       "projectId": "launchers-quick-tile",
       "description": "Swap launcher homescreens from your statusbar quicktile section. Supports up to Android 12.",
-      "screenshot": "https://play-lh.googleusercontent.com/CwUgqaCyWXBiH_FImKzQyVH4KlfWf8gGW0NBH9r7GNtywalqoB3lQHZ_Jexfu_bgfA0=w2560-h1440-rw",
+      "screenshot": "",
       "url": "https://play.google.com/store/apps/details?id=com.gocalsd.quicktile.launchers",
       "badges": ["Quick Tile", "Free", "Obsolete"],
       "packageName": "com.gocalsd.quicktile.launchers"
@@ -24,7 +22,7 @@
       "label": "Launchers onTap",
       "projectId": "launchers-quick-tile",
       "description": "Swap launcher apps from a quick tile or an advanced homescreen widget.",
-      "screenshot": "https://play-lh.googleusercontent.com/CwUgqaCyWXBiH_FImKzQyVH4KlfWf8gGW0NBH9r7GNtywalqoB3lQHZ_Jexfu_bgfA0=w2560-h1440-rw",
+      "screenshot": "",
       "url": "https://play.google.com/store/apps/details?id=com.gocalsd.launcherquicktileadept",
       "badges": ["Quick Tile", "Paid"],
       "packageName": "com.gocalsd.launcherquicktileadept"
@@ -33,9 +31,9 @@
       "label": "Truesight",
       "projectId": "truesight",
       "description": "Truesight is a steam companion app.",
-      "screenshot": "https://play-lh.googleusercontent.com/V6tNcsZTxVb_NNbtvqjRSgSV1Eh8-hxG0bawuZ9CYQkcM-TBSZRpvA8DBBYRxzuanCZldZnQUUGIzGbKlgAtcQ=w2560-h1440-rw",
+      "screenshot": "",
       "url": "https://play.google.com/store/apps/details?id=com.gocalsd.truesight",
-      "badges": ["Steam Community API", "Steam", "Database", "Monet"],
+      "badges": ["Steam Community", "Steam", "Database", "Java", "Kotlin", "Jetpack Compose", "Data Analysis"],
       "packageName": "com.gocalsd.truesight"
     },
     {
@@ -44,16 +42,16 @@
       "description": "A smart shop pin glist app that helps you budget your shopping trip with pantry managment.",
       "screenshot": "",
       "url": "https://play.google.com/store/apps/details?id=com.gocalsd.food.n.goods",
-      "badges": ["Shopping"],
+      "badges": ["Shopping", "Database", "Subscription", "Full License" , "Java"],
       "packageName": "com.gocalsd.food.n.goods"
     },
     {
-      "label": "GCA Launcher (Open Beta)",
+      "label": "GCA Launcher v3 (Open Beta)",
       "projectId": "gca-launcher",
       "description": "Gocals custom android luancher.",
       "screenshot": "",
       "url": "https://play.google.com/store/apps/details?id=com.gocalsd.symphlyx",
-      "badges": ["Launcher"],
+      "badges": ["Launcher", "Full License", "Subscription", "Customization", "Premium Launcher", "Security", "Modern", "Jetpack Compose", "Kotlin"],
       "packageName": "com.gocalsd.symphlyx"
     }
   ],
