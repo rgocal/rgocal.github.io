@@ -17,12 +17,30 @@ async function fetchText(url) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
   const response = await fetch(url, {
-    headers: { 'User-Agent': 'Mozilla/5.0' },
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      'Accept-Language': 'en-US,en;q=0.9'
+    },
     signal: controller.signal
   });
   clearTimeout(timeout);
   if (!response.ok) throw new Error(`Request failed: ${response.status}`);
   return response.text();
+}
+
+function parseJsonLd(html) {
+  const ldMatches = html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
+  for (const match of ldMatches) {
+    try {
+      const parsed = JSON.parse(match[1].trim());
+      if (parsed && (parsed['@type'] === 'SoftwareApplication' || parsed.aggregateRating)) {
+        return parsed;
+      }
+    } catch (_) {
+      // Ignore non-JSON-LD or malformed blocks
+    }
+  }
+  return null;
 }
 
 function extractMetadata(html) {
@@ -31,43 +49,50 @@ function extractMetadata(html) {
     return match ? match[1].replace(/\s+/g, ' ').trim() : '';
   };
 
-  const description = metaValue('og:description') || metaValue('description') || '';
-  const image = metaValue('og:image') || '';
-  const title = metaValue('og:title') || '';
-  const screenshots = [];
-  const imageMatches = html.match(/https?:\/\/[^\s"'<>]+(?:=w\d+-h\d+-rw|=w\d+-h\d+|\/w\d+-h\d+-rw)/gi) || [];
+  const jsonLd = parseJsonLd(html);
 
+  const description = (jsonLd && jsonLd.description) || metaValue('og:description') || metaValue('description') || '';
+  const image = (jsonLd && jsonLd.image) || metaValue('og:image') || '';
+  const title = metaValue('og:title') || (jsonLd && jsonLd.name) || '';
+
+  // Extract screenshots (excluding tiny UI badges like w48-h16)
+  const screenshots = [];
+  const imageMatches = html.match(/https?:\/\/play-lh\.googleusercontent\.com\/[^\s"'<>]+(?:=w(\d+)-h(\d+)(?:-rw)?)/gi) || [];
   imageMatches.forEach((raw) => {
     const normalized = raw.replace(/&amp;/g, '&');
-    if (!screenshots.includes(normalized)) screenshots.push(normalized);
+    const dimMatch = normalized.match(/=w(\d+)-h(\d+)/i);
+    const width = dimMatch ? parseInt(dimMatch[1], 10) : 0;
+    if (width >= 200 && !screenshots.includes(normalized)) {
+      screenshots.push(normalized);
+    }
   });
 
-  // Extract downloads
+  // Extract downloads:
+  // 1) Play Store AF_initDataCallback tuple: ["100+",100,142,"100+"]
   let downloads = '';
   let downloadsExact = '';
-  const downloadsMatch = html.match(/(?:Downloads?|Installs?)["\']?\s*[:=\s]*["\']?([0-9MKB+.,]+(?:\s*[MKB])?[+]?)["\']?/i);
-  if (downloadsMatch) {
-    downloads = downloadsMatch[1].trim();
-    // Try to extract exact number if available
-    const exactMatch = downloads.match(/^(\d+(?:[.,]\d{3})*)/);
-    if (exactMatch) {
-      downloadsExact = exactMatch[1].replace(/[.,]/g, '');
+  const tupleMatch = html.match(/\["(\d+(?:[.,]\d+)*\s*[KMB]?\+)"\s*,\s*\d+\s*,\s*(\d+)\s*,\s*"\1"\]/i);
+  if (tupleMatch) {
+    downloads = tupleMatch[1].trim();
+    downloadsExact = tupleMatch[2];
+  } else {
+    // 2) Visible DOM badge right before "Downloads"
+    const domDownloadsMatch = html.match(/>(\d+(?:[.,]\d+)*\s*[KMB]?\+)<\/div>\s*<div[^>]*>Downloads<\/div>/i);
+    if (domDownloadsMatch) {
+      downloads = domDownloadsMatch[1].trim();
     }
   }
 
-  // Extract rating
+  // Extract rating & review count from structured JSON-LD
   let rating = '';
-  const ratingMatch = html.match(/(?:Rating|Stars?)["\']?\s*[:=\s]*["\']?(\d+(?:\.\d+)?)["\']?/i) || 
-                      html.match(/"rating"["\']?\s*[:=\s]*["\']?(\d+(?:\.\d+)?)["\']?/i);
-  if (ratingMatch) {
-    rating = ratingMatch[1];
-  }
-
-  // Extract number of users rated
   let noOfUsersRated = '';
-  const usersRatedMatch = html.match(/(?:Rating|Reviews?|Ratings?)["\']?\s*[:=\s]*["\']?.*?(\d+(?:[.,]\d{3})*(?:\s*[MKB])?)["\']?/i);
-  if (usersRatedMatch) {
-    noOfUsersRated = usersRatedMatch[1].trim();
+  if (jsonLd && jsonLd.aggregateRating) {
+    if (jsonLd.aggregateRating.ratingValue != null) {
+      rating = String(parseFloat(Number(jsonLd.aggregateRating.ratingValue).toFixed(2)));
+    }
+    if (jsonLd.aggregateRating.ratingCount != null) {
+      noOfUsersRated = String(jsonLd.aggregateRating.ratingCount);
+    }
   }
 
   return {
@@ -87,14 +112,12 @@ async function main() {
   const projects = readJson(projectsPath);
   const sections = Object.values(projects || {});
   const published = sections.find((section) => Array.isArray(section));
-
   const appEntries = (published || []).filter((item) => item && item.packageName);
-  const metadata = {};
 
+  const metadata = {};
   for (const entry of appEntries) {
     const packageName = entry.packageName;
     const url = `https://play.google.com/store/apps/details?id=${encodeURIComponent(packageName)}&hl=en&gl=US`;
-
     try {
       const html = await fetchText(url);
       const details = extractMetadata(html);
