@@ -68,4 +68,16 @@ test('rejects malformed counts instead of partially parsing them', () => {
   assert.equal(parseCount('12 reviews'), null);
   assert.equal(parseCount('1.2K+'), 1200);
   assert.equal(parseCount('1,234'), 1234);
+  assert.equal(parseCount('50,000,000+'), 50000000);
+  assert.equal(parseCount(92847425), 92847425);
+  assert.equal(parseCount('6,378,805'), 6378805);
+  assert.equal(parseCount('6,37,8805'), null);
+});
+
+test('does not give a zero-review app the missing-count fallback weight', () => {
+  const metrics = calculateAppMetrics({
+    zeroReviews: { rating: '1', noOfUsersRated: 0 },
+    rated: { rating: '5', noOfUsersRated: 1 }
+  });
+  assert.equal(metrics.overallRating, 5);
 });

@@ -2,6 +2,60 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 
 const { extractMetadata, fallbackMetadata, fetchText, mergeMetadata } = require('./generate-play-metadata');
+const { calculateAppMetrics, calculateMetricsData } = require('./generate-monthly-metrics');
+
+test('extracts large Play values and calculates portfolio metrics from them', () => {
+  const html = `<script type="application/ld+json">
+    {"@type":"SoftwareApplication","aggregateRating":{"ratingValue":"4.7","ratingCount":"6,378,805"}}
+    </script><script>["50,000,000+",50000000,92847425,"50,000,000+"]</script>`;
+  const app = extractMetadata(html);
+
+  assert.equal(app.downloads, '50,000,000+');
+  assert.equal(app.downloadsExact, '92847425');
+  assert.equal(app.rating, '4.7');
+  assert.equal(app.noOfUsersRated, '6,378,805');
+  assert.deepEqual(calculateAppMetrics({ app: { ...app, downloadsExact: 92847425 } }), {
+    appCount: 1,
+    overallRating: 4.7,
+    totalDownloads: 92847425,
+    totalReviews: 6378805
+  });
+
+  const metrics = calculateMetricsData({
+    app,
+    other: { downloadsExact: 100, rating: '1.0', noOfUsersRated: '6,000,000' }
+  }, undefined, new Date('2026-03-01T00:00:00.000Z'));
+  const current = metrics.metrics[0];
+  assert.equal(current.totalDownloads, '92,847,525');
+  assert.equal(current.totalDownloadsExact, 92847525);
+  assert.equal(current.totalReviews, 12378805);
+  assert.equal(current.overallRating, 2.9);
+  assert.equal(metrics.targetMilestone, 92900000);
+});
+
+test('does not pair a newly scraped badge with an old exact download count', () => {
+  const fallback = fallbackMetadata({}, '', { downloads: '10K+', downloadsExact: '12000' });
+  const details = extractMetadata('<div>50,000,000+</div><div>Downloads</div>');
+  const merged = mergeMetadata(details, fallback, '');
+
+  assert.equal(merged.downloads, '50,000,000+');
+  assert.equal(merged.downloadsExact, '');
+  const metric = calculateMetricsData({ app: merged }, undefined, new Date('2026-03-01T00:00:00.000Z')).metrics[0];
+  assert.equal(metric.totalDownloadsExact, 50000000);
+  assert.equal(fallbackMetadata({ downloads: '50,000,000+' }, '', {
+    downloads: '10K+', downloadsExact: '12000'
+  }).downloadsExact, '');
+  assert.equal(mergeMetadata(extractMetadata('<html></html>'), fallback, '').downloadsExact, '12000');
+});
+
+test('preserves rating precision and rejects malformed numeric ratings', () => {
+  const html = (rating) => `<script type="application/ld+json">${JSON.stringify({
+    '@type': 'SoftwareApplication',
+    aggregateRating: { ratingValue: rating }
+  })}</script>`;
+  assert.equal(extractMetadata(html('4.744')).rating, '4.744');
+  assert.equal(extractMetadata(html('not a rating')).rating, '');
+});
 
 test('extracts meta content regardless of attribute order', () => {
   const metadata = extractMetadata(

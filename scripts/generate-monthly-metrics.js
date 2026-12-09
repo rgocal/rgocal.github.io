@@ -30,19 +30,19 @@ function parseCount(value) {
   }
   if (typeof value !== 'string') return null;
 
-  const str = value.trim().toUpperCase().replace(/,/g, '');
+  const str = value.trim().toUpperCase();
   if (!str) return null;
   const multipliers = { K: 1000, M: 1000000, B: 1000000000 };
 
-  const match = str.match(/^(\d+(?:\.\d+)?)\s*([KMB])\+?$/);
+  const match = str.match(/^((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*([KMB])\+?$/);
   if (match) {
-    const count = Math.floor(Number(match[1]) * multipliers[match[2]]);
+    const count = Math.floor(Number(match[1].replace(/,/g, '')) * multipliers[match[2]]);
     return Number.isSafeInteger(count) ? count : null;
   }
 
-  const plainMatch = str.match(/^(\d+)\+?$/);
+  const plainMatch = str.match(/^(\d{1,3}(?:,\d{3})+|\d+)\+?$/);
   if (!plainMatch) return null;
-  const count = Number(plainMatch[1]);
+  const count = Number(plainMatch[1].replace(/,/g, ''));
   return Number.isSafeInteger(count) ? count : null;
 }
 
@@ -76,7 +76,7 @@ function calculateAppMetrics(playMetadata) {
 
     const rating = parseRating(app.rating);
     if (rating !== null) {
-      const ratingWeight = reviewCount && reviewCount > 0 ? reviewCount : 1;
+      const ratingWeight = reviewCount ?? 1;
       weightedRatingTotal += rating * ratingWeight;
       totalRatingWeight += ratingWeight;
     }
@@ -160,8 +160,8 @@ function calculateMetricsData(playMetadata, monthlyMetrics, now = new Date()) {
     monthOverMonthRatingChange
   });
 
-  while (totalDownloads >= monthlyMetrics.targetMilestone) {
-    monthlyMetrics.targetMilestone += 100000;
+  if (totalDownloads >= monthlyMetrics.targetMilestone) {
+    monthlyMetrics.targetMilestone += (Math.floor((totalDownloads - monthlyMetrics.targetMilestone) / 100000) + 1) * 100000;
     console.log(`🎉 Milestone reached! New target: ${monthlyMetrics.targetMilestone.toLocaleString('en-US')} downloads`);
   }
 

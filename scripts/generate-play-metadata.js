@@ -99,8 +99,12 @@ function extractMetadata(html) {
   let rating = '';
   let noOfUsersRated = '';
   if (jsonLd && jsonLd.aggregateRating) {
-    if (jsonLd.aggregateRating.ratingValue != null) {
-      rating = String(parseFloat(Number(jsonLd.aggregateRating.ratingValue).toFixed(2)));
+    const rawRating = jsonLd.aggregateRating.ratingValue;
+    if ((typeof rawRating === 'string' && rawRating.trim() !== '') || typeof rawRating === 'number') {
+      const numericRating = Number(rawRating);
+      if (Number.isFinite(numericRating) && numericRating > 0 && numericRating <= 5) {
+        rating = String(numericRating);
+      }
     }
     if (jsonLd.aggregateRating.ratingCount != null) {
       noOfUsersRated = String(jsonLd.aggregateRating.ratingCount);
@@ -143,9 +147,9 @@ function fallbackMetadata(entry, url, previous = {}) {
   return {
     description: entry.description || previous.description || '',
     downloads: entry.downloads || previous.downloads || '',
-    downloadsExact: entry.downloadsExact || previous.downloadsExact || '',
+    downloadsExact: entry.downloadsExact ?? (entry.downloads ? '' : previous.downloadsExact ?? ''),
     image,
-    noOfUsersRated: entry.noOfUsersRated || previous.noOfUsersRated || '',
+    noOfUsersRated: entry.noOfUsersRated ?? previous.noOfUsersRated ?? '',
     rating: entry.rating || previous.rating || '',
     screenshots,
     title: entry.label || previous.title || '',
@@ -157,7 +161,7 @@ function mergeMetadata(details, fallback, url) {
   return {
     description: details.description || fallback.description,
     downloads: details.downloads || fallback.downloads,
-    downloadsExact: details.downloadsExact || fallback.downloadsExact,
+    downloadsExact: details.downloads ? details.downloadsExact : fallback.downloadsExact,
     image: normalizeImage(details.image) || fallback.image,
     noOfUsersRated: details.noOfUsersRated || fallback.noOfUsersRated,
     rating: details.rating || fallback.rating,
