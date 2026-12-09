@@ -42,7 +42,7 @@ function calculateMetrics() {
     throw new Error(`Missing or invalid play-metadata.json at ${playMetadataPath}`);
   }
 
-  // Bootstrap monthly-metrics.json if it doesn't exist yet
+  // Bootstrap monthly-metrics.json if it doesn't exist or failed to parse
   const monthlyMetrics = readJson(monthlyMetricsPath) || {
     targetMilestone: 100000,
     lastUpdated: null,
@@ -59,6 +59,7 @@ function calculateMetrics() {
   let totalDownloads = 0;
   let totalRating = 0;
   let appCount = 0;
+  let ratedAppCount = 0;
   let totalReviews = 0;
 
   Object.values(playMetadata).forEach(app => {
@@ -71,8 +72,9 @@ function calculateMetrics() {
 
     if (app.rating) {
       const rating = parseFloat(app.rating);
-      if (!isNaN(rating)) {
+      if (!isNaN(rating) && rating > 0) {
         totalRating += rating;
+        ratedAppCount++;
       }
     }
 
@@ -80,7 +82,7 @@ function calculateMetrics() {
     appCount++;
   });
 
-  const overallRating = appCount > 0 ? (totalRating / appCount).toFixed(1) : '0.0';
+  const overallRating = ratedAppCount > 0 ? (totalRating / ratedAppCount).toFixed(1) : '0.0';
 
   const now = new Date();
   const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
