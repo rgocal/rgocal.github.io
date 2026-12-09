@@ -1,61 +1,17 @@
 {
-  "targetMilestone": 200000,
+  "targetMilestone": 100000,
+  "lastUpdated": "2026-12-09T12:09:09.876Z",
   "metrics": [
     {
-      "month": "2024-10",
-      "timestamp": "2024-10-01T00:00:00Z",
-      "totalDownloads": "245,000",
-      "totalDownloadsExact": 245000,
-      "overallRating": 4.2,
-      "numberOfApps": 3,
-      "totalReviews": 892,
-      "monthOverMonthDownloadChange": null,
-      "monthOverMonthRatingChange": null
-    },
-    {
-      "month": "2024-11",
-      "timestamp": "2024-11-01T00:00:00Z",
-      "totalDownloads": "368,500",
-      "totalDownloadsExact": 368500,
-      "overallRating": 4.35,
-      "numberOfApps": 3,
-      "totalReviews": 1247,
-      "monthOverMonthDownloadChange": "50.41",
-      "monthOverMonthRatingChange": "0.15"
-    },
-    {
-      "month": "2024-12",
-      "timestamp": "2024-12-01T00:00:00Z",
-      "totalDownloads": "425,300",
-      "totalDownloadsExact": 425300,
-      "overallRating": 4.52,
-      "numberOfApps": 3,
-      "totalReviews": 1543,
-      "monthOverMonthDownloadChange": "15.44",
-      "monthOverMonthRatingChange": "0.17"
-    },
-    {
-      "month": "2025-01",
-      "timestamp": "2025-01-01T00:00:00Z",
-      "totalDownloads": "131,536",
-      "totalDownloadsExact": 131536,
-      "overallRating": 4.1,
-      "numberOfApps": 6,
-      "totalReviews": 931,
-      "monthOverMonthDownloadChange": null,
-      "monthOverMonthRatingChange": null
-    },
-    {
       "month": "2026-12",
-      "timestamp": "2026-12-08T21:09:07.042Z",
-      "totalDownloads": "100,000",
-      "totalDownloadsExact": 131536,
-      "overallRating": 4 1,
+      "timestamp": "2026-12-09T12:09:09.876Z",
+      "totalDownloads": "0",
+      "totalDownloadsExact": 0,
+      "overallRating": 3.3,
       "numberOfApps": 6,
-      "totalReviews": 931,
-      "monthOverMonthDownloadChange": "null",
-      "monthOverMonthRatingChange": "null"
+      "totalReviews": 39882649308208290000,
+      "monthOverMonthDownloadChange": null,
+      "monthOverMonthRatingChange": null
     }
-  ],
-  "lastUpdated": "2026-12-08T21:09:07.042Z"
+  ]
 }
