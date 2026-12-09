@@ -9,6 +9,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: update-play-metadata-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,12 +20,12 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: '24'
 
       - name: Generate Play metadata
         run: node scripts/generate-play-metadata.js
@@ -38,5 +42,6 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Update Play Store metadata and metrics"
+            git pull --rebase
             git push
           fi
