@@ -5,127 +5,160 @@ const repoRoot = path.resolve(__dirname, '..');
 const playMetadataPath = path.join(repoRoot, 'play-metadata.json');
 const monthlyMetricsPath = path.join(repoRoot, 'monthly-metrics.json');
 
-function readJson(filePath) {
+function readJson(filePath, { optional = false } = {}) {
   try {
     return JSON.parse(fs.readFileSync(filePath, 'utf8'));
   } catch (error) {
-    console.warn(`Warning: Could not read ${filePath}`, error.message);
-    return null;
+    if (optional && error.code === 'ENOENT') return undefined;
+    throw new Error(`Could not read ${filePath}: ${error.message}`, { cause: error });
   }
 }
 
 function writeJson(filePath, data) {
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n');
+  const tempPath = `${filePath}.${process.pid}.tmp`;
+  fs.writeFileSync(tempPath, JSON.stringify(data, null, 2) + '\n');
+  fs.renameSync(tempPath, filePath);
 }
 
-function parseDownloadCount(downloadStr) {
-  if (!downloadStr) return 0;
-  if (typeof downloadStr === 'number') return downloadStr;
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
 
-  const str = downloadStr.toString().trim().toUpperCase();
+function parseCount(value) {
+  if (typeof value === 'number') {
+    return Number.isSafeInteger(value) && value >= 0 ? value : null;
+  }
+  if (typeof value !== 'string') return null;
+
+  const str = value.trim().toUpperCase().replace(/,/g, '');
+  if (!str) return null;
   const multipliers = { K: 1000, M: 1000000, B: 1000000000 };
 
-  const match = str.match(/^([\d.]+)\s*([KMB])\+?$/);
+  const match = str.match(/^(\d+(?:\.\d+)?)\s*([KMB])\+?$/);
   if (match) {
-    const num = parseFloat(match[1]);
-    const suffix = match[2];
-    return Math.floor(num * multipliers[suffix]);
+    const count = Math.floor(Number(match[1]) * multipliers[match[2]]);
+    return Number.isSafeInteger(count) ? count : null;
   }
 
-  const plainNum = parseInt(str.replace(/[.,]/g, ''), 10);
-  return isNaN(plainNum) ? 0 : plainNum;
+  const plainMatch = str.match(/^(\d+)\+?$/);
+  if (!plainMatch) return null;
+  const count = Number(plainMatch[1]);
+  return Number.isSafeInteger(count) ? count : null;
 }
 
-function calculateMetrics() {
-  const playMetadata = readJson(playMetadataPath);
-  if (!playMetadata) {
-    throw new Error(`Missing or invalid play-metadata.json at ${playMetadataPath}`);
+function parseDownloadCount(value) {
+  return parseCount(value) ?? 0;
+}
+
+function parseRating(value) {
+  if (typeof value !== 'number' && typeof value !== 'string') return null;
+  if (typeof value === 'string' && !value.trim()) return null;
+
+  const rating = Number(value);
+  return Number.isFinite(rating) && rating > 0 && rating <= 5 ? rating : null;
+}
+
+function calculateAppMetrics(playMetadata) {
+  let totalDownloads = 0;
+  let weightedRatingTotal = 0;
+  let totalRatingWeight = 0;
+  let appCount = 0;
+  let totalReviews = 0;
+
+  for (const app of Object.values(playMetadata)) {
+    if (!isRecord(app)) continue;
+
+    const exactDownloads = parseCount(app.downloadsExact);
+    totalDownloads += exactDownloads ?? parseDownloadCount(app.downloads);
+
+    const reviewCount = parseCount(app.noOfUsersRated);
+    totalReviews += reviewCount ?? 0;
+
+    const rating = parseRating(app.rating);
+    if (rating !== null) {
+      const ratingWeight = reviewCount && reviewCount > 0 ? reviewCount : 1;
+      weightedRatingTotal += rating * ratingWeight;
+      totalRatingWeight += ratingWeight;
+    }
+
+    appCount++;
   }
 
-  // Bootstrap monthly-metrics.json if it doesn't exist or failed to parse
-  const monthlyMetrics = readJson(monthlyMetricsPath) || {
-    targetMilestone: 100000,
-    lastUpdated: null,
-    metrics: []
-  };
+  const overallRating = totalRatingWeight > 0
+    ? Number(Math.min(5, Math.max(1, weightedRatingTotal / totalRatingWeight)).toFixed(1))
+    : 0;
+
+  return { appCount, overallRating, totalDownloads, totalReviews };
+}
+
+function calculateMetricsData(playMetadata, monthlyMetrics, now = new Date()) {
+  if (!isRecord(playMetadata)) {
+    throw new Error('play-metadata.json must contain an object of app metadata');
+  }
+
+  if (monthlyMetrics === undefined) {
+    monthlyMetrics = {
+      targetMilestone: 100000,
+      lastUpdated: null,
+      metrics: []
+    };
+  } else if (!isRecord(monthlyMetrics)) {
+    throw new Error('monthly-metrics.json must contain a metrics object');
+  }
 
   if (!Array.isArray(monthlyMetrics.metrics)) {
-    monthlyMetrics.metrics = [];
+    throw new Error('monthly-metrics.json "metrics" must be an array');
   }
-  if (typeof monthlyMetrics.targetMilestone !== 'number') {
+
+  const originalMetricCount = monthlyMetrics.metrics.length;
+  monthlyMetrics.metrics = monthlyMetrics.metrics.filter(metric =>
+    isRecord(metric) && /^\d{4}-(0[1-9]|1[0-2])$/.test(metric.month)
+  );
+  if (monthlyMetrics.metrics.length !== originalMetricCount) {
+    console.warn(`Ignoring ${originalMetricCount - monthlyMetrics.metrics.length} invalid historical metric entries`);
+  }
+  monthlyMetrics.metrics.sort((a, b) => a.month.localeCompare(b.month));
+
+  if (!Number.isSafeInteger(monthlyMetrics.targetMilestone) || monthlyMetrics.targetMilestone <= 0) {
     monthlyMetrics.targetMilestone = 100000;
   }
 
-  let totalDownloads = 0;
-  let totalRating = 0;
-  let appCount = 0;
-  let ratedAppCount = 0;
-  let totalReviews = 0;
+  const { appCount, overallRating, totalDownloads, totalReviews } = calculateAppMetrics(playMetadata);
 
-  Object.values(playMetadata).forEach(app => {
-    if (!app || typeof app !== 'object') return;
+  const currentMonth = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+  const previousMonthDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+  const previousMonth = `${previousMonthDate.getUTCFullYear()}-${String(previousMonthDate.getUTCMonth() + 1).padStart(2, '0')}`;
 
-    const downloads = app.downloadsExact
-      ? parseInt(app.downloadsExact, 10)
-      : parseDownloadCount(app.downloads);
-    totalDownloads += isNaN(downloads) ? 0 : downloads;
-
-    if (app.rating) {
-      const rating = parseFloat(app.rating);
-      if (!isNaN(rating) && rating > 0) {
-        totalRating += rating;
-        ratedAppCount++;
-      }
+  const previousMetric = monthlyMetrics.metrics.find(metric => metric.month === previousMonth);
+  let monthOverMonthDownloadChange = null;
+  let monthOverMonthRatingChange = null;
+  if (previousMetric) {
+    const previousDownloads = parseCount(previousMetric.totalDownloadsExact);
+    const previousRating = parseRating(previousMetric.overallRating);
+    if (previousDownloads !== null && previousDownloads > 0) {
+      monthOverMonthDownloadChange = (((totalDownloads - previousDownloads) / previousDownloads) * 100).toFixed(2);
     }
-
-    totalReviews += app.noOfUsersRated ? parseDownloadCount(app.noOfUsersRated) : 0;
-    appCount++;
-  });
-
-  const overallRating = ratedAppCount > 0 ? (totalRating / ratedAppCount).toFixed(1) : '0.0';
-
-  const now = new Date();
-  const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-
-  let currentMetric = monthlyMetrics.metrics.find(m => m.month === currentMonth);
-
-  if (!currentMetric) {
-    let monthOverMonthDownloadChange = null;
-    let monthOverMonthRatingChange = null;
-
-    if (monthlyMetrics.metrics.length > 0) {
-      const lastMetric = monthlyMetrics.metrics[monthlyMetrics.metrics.length - 1];
-      if (lastMetric.totalDownloadsExact > 0) {
-        const downloadDiff = totalDownloads - lastMetric.totalDownloadsExact;
-        monthOverMonthDownloadChange = ((downloadDiff / lastMetric.totalDownloadsExact) * 100).toFixed(2);
-      }
-      if (lastMetric.overallRating > 0) {
-        const ratingDiff = parseFloat(overallRating) - lastMetric.overallRating;
-        monthOverMonthRatingChange = ratingDiff.toFixed(2);
-      }
+    if (overallRating > 0 && previousRating !== null) {
+      monthOverMonthRatingChange = (overallRating - previousRating).toFixed(2);
     }
-
-    currentMetric = {
-      month: currentMonth,
-      timestamp: now.toISOString(),
-      totalDownloads: totalDownloads.toLocaleString('en-US'),
-      totalDownloadsExact: totalDownloads,
-      overallRating: parseFloat(overallRating),
-      numberOfApps: appCount,
-      totalReviews: totalReviews,
-      monthOverMonthDownloadChange,
-      monthOverMonthRatingChange
-    };
-
-    monthlyMetrics.metrics.push(currentMetric);
-  } else {
-    currentMetric.totalDownloads = totalDownloads.toLocaleString('en-US');
-    currentMetric.totalDownloadsExact = totalDownloads;
-    currentMetric.overallRating = parseFloat(overallRating);
-    currentMetric.numberOfApps = appCount;
-    currentMetric.totalReviews = totalReviews;
-    currentMetric.timestamp = now.toISOString();
   }
+
+  let currentMetric = monthlyMetrics.metrics.find(metric => metric.month === currentMonth);
+  if (!currentMetric) {
+    currentMetric = { month: currentMonth };
+    monthlyMetrics.metrics.push(currentMetric);
+  }
+
+  Object.assign(currentMetric, {
+    timestamp: now.toISOString(),
+    totalDownloads: totalDownloads.toLocaleString('en-US'),
+    totalDownloadsExact: totalDownloads,
+    overallRating,
+    numberOfApps: appCount,
+    totalReviews,
+    monthOverMonthDownloadChange,
+    monthOverMonthRatingChange
+  });
 
   while (totalDownloads >= monthlyMetrics.targetMilestone) {
     monthlyMetrics.targetMilestone += 100000;
@@ -133,7 +166,14 @@ function calculateMetrics() {
   }
 
   monthlyMetrics.lastUpdated = now.toISOString();
+  monthlyMetrics.metrics.sort((a, b) => a.month.localeCompare(b.month));
   return monthlyMetrics;
+}
+
+function calculateMetrics() {
+  const playMetadata = readJson(playMetadataPath);
+  const monthlyMetrics = readJson(monthlyMetricsPath, { optional: true });
+  return calculateMetricsData(playMetadata, monthlyMetrics);
 }
 
 async function main() {
@@ -144,7 +184,7 @@ async function main() {
     const latestMetric = updatedMetrics.metrics[updatedMetrics.metrics.length - 1];
     console.log(`✅ Monthly metrics updated for ${latestMetric.month}`);
     console.log(`  Total Downloads: ${latestMetric.totalDownloads}`);
-    console.log(`  Overall Rating: ${latestMetric.overallRating}/5.0`);
+    console.log(`  Overall Rating: ${latestMetric.overallRating.toFixed(1)}/5.0`);
     console.log(`  Apps: ${latestMetric.numberOfApps}`);
     console.log(`  Reviews: ${latestMetric.totalReviews}`);
     if (latestMetric.monthOverMonthDownloadChange !== null) {
@@ -159,4 +199,8 @@ async function main() {
   }
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { calculateAppMetrics, calculateMetricsData, parseCount, parseDownloadCount };
