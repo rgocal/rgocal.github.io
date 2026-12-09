@@ -13,19 +13,22 @@ function writeJson(filePath, data) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n');
 }
 
-async function fetchText(url) {
+async function fetchText(url, { timeoutMs = 20000, fetchImpl = fetch } = {}) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
-  const response = await fetch(url, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-      'Accept-Language': 'en-US,en;q=0.9'
-    },
-    signal: controller.signal
-  });
-  clearTimeout(timeout);
-  if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-  return response.text();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetchImpl(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept-Language': 'en-US,en;q=0.9'
+      },
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+    return await response.text();
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function parseJsonLd(html) {
@@ -45,14 +48,23 @@ function parseJsonLd(html) {
 
 function extractMetadata(html) {
   const metaValue = (property) => {
-    const match = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${property}["'][^>]+content=["']([^"']*)["']`, 'i'));
-    return match ? match[1].replace(/\s+/g, ' ').trim() : '';
+    for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
+      const attributes = {};
+      for (const attribute of match[0].matchAll(/([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
+        attributes[attribute[1].toLowerCase()] = attribute[2] ?? attribute[3] ?? attribute[4] ?? '';
+      }
+      const names = [attributes.property, attributes.name];
+      if (names.some((name) => name && name.toLowerCase() === property.toLowerCase())) {
+        return (attributes.content || '').replace(/\s+/g, ' ').trim();
+      }
+    }
+    return '';
   };
 
   const jsonLd = parseJsonLd(html);
 
   const description = (jsonLd && jsonLd.description) || metaValue('og:description') || metaValue('description') || '';
-  const image = (jsonLd && jsonLd.image) || metaValue('og:image') || '';
+  const image = normalizeImage((jsonLd && jsonLd.image) || metaValue('og:image'));
   const title = metaValue('og:title') || (jsonLd && jsonLd.name) || '';
 
   // Extract screenshots (excluding tiny UI badges like w48-h16)
@@ -108,8 +120,61 @@ function extractMetadata(html) {
   };
 }
 
+function normalizeImage(value) {
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) return value.map(normalizeImage).find(Boolean) || '';
+  if (value && typeof value === 'object') {
+    return normalizeImage(value.url || value.contentUrl);
+  }
+  return '';
+}
+
+function fallbackMetadata(entry, url, previous = {}) {
+  previous = previous && typeof previous === 'object' ? previous : {};
+  const projectScreenshots = Array.isArray(entry.screenshot) ? entry.screenshot : [entry.screenshot];
+  const projectScreenshotList = (Array.isArray(entry.screenshots) && entry.screenshots.length)
+    ? entry.screenshots
+    : projectScreenshots;
+  const previousScreenshots = Array.isArray(previous.screenshots) ? previous.screenshots : [];
+  const screenshots = (projectScreenshotList.length ? projectScreenshotList : previousScreenshots)
+    .filter((screenshot) => typeof screenshot === 'string' && screenshot);
+  const image = normalizeImage(entry.image) || normalizeImage(entry.screenshot) || normalizeImage(previous.image) || screenshots[0] || '';
+
+  return {
+    description: entry.description || previous.description || '',
+    downloads: entry.downloads || previous.downloads || '',
+    downloadsExact: entry.downloadsExact || previous.downloadsExact || '',
+    image,
+    noOfUsersRated: entry.noOfUsersRated || previous.noOfUsersRated || '',
+    rating: entry.rating || previous.rating || '',
+    screenshots,
+    title: entry.label || previous.title || '',
+    url
+  };
+}
+
+function mergeMetadata(details, fallback, url) {
+  return {
+    description: details.description || fallback.description,
+    downloads: details.downloads || fallback.downloads,
+    downloadsExact: details.downloadsExact || fallback.downloadsExact,
+    image: normalizeImage(details.image) || fallback.image,
+    noOfUsersRated: details.noOfUsersRated || fallback.noOfUsersRated,
+    rating: details.rating || fallback.rating,
+    screenshots: details.screenshots.length ? details.screenshots : fallback.screenshots,
+    title: details.title || fallback.title,
+    url
+  };
+}
+
 async function main() {
   const projects = readJson(projectsPath);
+  let existingMetadata = {};
+  try {
+    existingMetadata = readJson(outputPath) || {};
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
   const sections = Object.values(projects || {});
   const published = sections.find((section) => Array.isArray(section));
   const appEntries = (published || []).filter((item) => item && item.packageName);
@@ -118,25 +183,14 @@ async function main() {
   for (const entry of appEntries) {
     const packageName = entry.packageName;
     const url = `https://play.google.com/store/apps/details?id=${encodeURIComponent(packageName)}&hl=en&gl=US`;
+    const fallback = fallbackMetadata(entry, url, existingMetadata[packageName]);
     try {
       const html = await fetchText(url);
       const details = extractMetadata(html);
-      metadata[packageName] = {
-        ...details,
-        url
-      };
+      metadata[packageName] = mergeMetadata(details, fallback, url);
     } catch (error) {
-      metadata[packageName] = {
-        description: entry.description || '',
-        downloads: entry.downloads || '',
-        downloadsExact: entry.downloadsExact || '',
-        image: entry.screenshot || entry.image || '',
-        noOfUsersRated: entry.noOfUsersRated || '',
-        rating: entry.rating || '',
-        screenshots: entry.screenshots || [],
-        title: entry.label || '',
-        url
-      };
+      console.warn(`Failed to fetch Play metadata for ${packageName}: ${error.message}`);
+      metadata[packageName] = fallback;
     }
   }
 
@@ -144,7 +198,11 @@ async function main() {
   console.log(`Wrote ${Object.keys(metadata).length} Play metadata entries to ${path.relative(repoRoot, outputPath)}`);
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
+
+module.exports = { extractMetadata, fallbackMetadata, fetchText, mergeMetadata };
