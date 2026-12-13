@@ -46,6 +46,15 @@
       "packageName": "com.gocalsd.carpenter"
     },
     {
+      "label": "Bionx Live Wallpaper",
+      "projectId": "bionxWallpaper",
+      "description": "He has been reincarnated baby.",
+      "screenshot": "",
+      "url": "https://play.google.com/store/apps/details?id=com.gocalsd.bionx.livewallpaper",
+      "badges": ["Jetpack Compose", "Paid"],
+      "packageName": "com.gocalsd.bionx.livewallpaper"
+    },
+    {
       "label": "Aisle Up",
       "projectId": "pantry",
       "description": "A smart shoppin glist app that helps you budget your shopping trip with pantry managment.",
