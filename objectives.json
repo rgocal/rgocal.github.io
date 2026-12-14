@@ -3,7 +3,7 @@
   "items": [
   {
       "label": "GocalSD Site Maintenance",
-      "description": "Site maintenance will be on going for a few days. You may encounter obsolete data or incorrect data during this time. I apologize for the inconvenience. You can now download GSD Mobile from our socials page!",
+      "description": "Site maintenance should be concluded for the year. There should be a few more things we need to do with the mobile app but it shouldn't affect your browser experience. GSD Mobile can be downloaded from our socials page!",
       "startingYear": 2026,
       "expectedReleaseYear": 2027
     },
@@ -20,15 +20,21 @@
       "expectedReleaseYear": 2027
     },
     {
-      "label": "Project Bionx",
-      "description": "15 years ago, it was a custom rom. In 2027 it will become a FOSS Application. (Free of Suspicious Software / Free and Open Source Software) More news to come in 2027 about this Launcher project.",
+      "label": "Bionx Live Wallpaper",
+      "description": "We launched a live wallpaper this weekend taking inspiration from the Droid x live wallpaper. There may be a few bugs we need to work out during release. A free version will be available to download from GocalSD in the future.",
       "startingYear": 2026,
       "expectedReleaseYear": 2027
     },
     {
-      "label": "Grocery App",
-      "description": "I will be officially launching my grocery app! A new update will be published before the end of the year to start 2027 with a new official launch. Join the open beta now to get a discounted founders license! Pantry Pilot on Google Play!",
+      "label": "Aisle Up",
+      "description": "I will be officially launching my grocery app! A new update will be published before the end of the year to start 2027 with a new official launch.",
       "startingYear": 2026,
+      "expectedReleaseYear": 2027
+    },
+{
+      "label": "FOSS Launcher Project",
+      "description": "In 2027, I will begin work on a vanilla android launcher that will use technology built from GCA Launcher that will take on Launcher3 as an open source alternative. This source will only be handed to trusted devs and be a collaboration project. The progress made in this project will also reflect progress on GCA Launcher. Both of them have their reason to exist. Depending on how it's maintained, it may just be a github project",
+      "startingYear": 2027,
       "expectedReleaseYear": 2027
     }
   ]
