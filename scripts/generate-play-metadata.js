@@ -80,12 +80,12 @@ function extractMetadata(html) {
   });
 
   // Extract downloads:
-  // 1) Play Store AF_initDataCallback tuple: ["100+",100,142,"100+"]
+  // 1) Play Store AF_initDataCallback tuple: ["10,000+",10000,38418,"10K+"]
   let downloads = '';
   let downloadsExact = '';
-  const tupleMatch = html.match(/\["(\d+(?:[.,]\d+)*\s*[KMB]?\+)"\s*,\s*\d+\s*,\s*(\d+)\s*,\s*"\1"\]/i);
+  const tupleMatch = html.match(/\["(\d+(?:[.,]\d+)*\s*[KMB]?\+)"\s*,\s*\d+\s*,\s*(\d+)\s*,\s*"(\d+(?:[.,]\d+)*\s*[KMB]?\+)"\]/i);
   if (tupleMatch) {
-    downloads = tupleMatch[1].trim();
+    downloads = tupleMatch[3].trim();
     downloadsExact = tupleMatch[2];
   } else {
     // 2) Visible DOM badge right before "Downloads"

@@ -33,6 +33,13 @@ test('extracts large Play values and calculates portfolio metrics from them', ()
   assert.equal(metrics.targetMilestone, 92900000);
 });
 
+test('extracts exact downloads when Play Store tuple abbreviates the fourth element', () => {
+  const html = `<script>["10,000+",10000,38418,"10K+"]</script>`;
+  const app = extractMetadata(html);
+  assert.equal(app.downloads, '10K+');
+  assert.equal(app.downloadsExact, '38418');
+});
+
 test('does not pair a newly scraped badge with an old exact download count', () => {
   const fallback = fallbackMetadata({}, '', { downloads: '10K+', downloadsExact: '12000' });
   const details = extractMetadata('<div>50,000,000+</div><div>Downloads</div>');
