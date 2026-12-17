@@ -1,24 +1,24 @@
 {
   "currentMonth": "2026-12",
-  "lastUpdated": "2026-12-16T21:53:23.128Z",
+  "lastUpdated": "2026-12-17T16:59:51.007Z",
   "recordHighMonthlyGain": {
-    "amount": 0,
+    "amount": 10,
     "month": "2026-12",
-    "timestamp": "2026-12-16T21:33:33.776Z"
+    "timestamp": "2026-12-17T16:59:51.007Z"
   },
   "recordHighDailyGain": {
-    "amount": 0,
-    "date": null,
-    "timestamp": null
+    "amount": 10,
+    "date": "2026-12-17",
+    "timestamp": "2026-12-17T16:59:51.007Z"
   },
   "currentMonthGain": {
     "month": "2026-12",
-    "downloadsGained": 0,
+    "downloadsGained": 10,
     "baselineDownloads": 133482,
     "baselineDate": "2026-12-16",
-    "latestDownloads": 133482,
-    "latestDate": "2026-12-16",
-    "collectedDays": 1,
+    "latestDownloads": 133492,
+    "latestDate": "2026-12-17",
+    "collectedDays": 2,
     "missingDaysSoFar": 15
   },
   "periods": {
@@ -155,13 +155,19 @@
       "rangeLabel": "Dec 15 – Dec 31",
       "startDay": 15,
       "endDay": 31,
-      "status": "collecting",
-      "statusLabel": "Collecting (Partial)",
-      "downloadsGained": 0,
-      "high": null,
-      "low": null,
-      "collectedDays": 1,
-      "expectedDays": 2,
+      "status": "partial",
+      "statusLabel": "Partial Data",
+      "downloadsGained": 10,
+      "high": {
+        "amount": 10,
+        "date": "2026-12-17"
+      },
+      "low": {
+        "amount": 10,
+        "date": "2026-12-17"
+      },
+      "collectedDays": 2,
+      "expectedDays": 3,
       "missingDays": 1,
       "days": [
         {
@@ -183,10 +189,10 @@
         {
           "date": "2026-12-17",
           "day": 17,
-          "hasData": false,
-          "status": "upcoming",
-          "totalDownloadsExact": null,
-          "downloadsGained": null
+          "hasData": true,
+          "status": "collected",
+          "totalDownloadsExact": 133492,
+          "downloadsGained": 10
         },
         {
           "date": "2026-12-18",
@@ -311,6 +317,14 @@
       "totalReviews": 947,
       "numberOfApps": 8,
       "timestamp": "2026-12-16T21:53:23.128Z"
+    },
+    {
+      "date": "2026-12-17",
+      "totalDownloadsExact": 133492,
+      "overallRating": 4.1,
+      "totalReviews": 947,
+      "numberOfApps": 8,
+      "timestamp": "2026-12-17T16:59:51.007Z"
     }
   ]
 }
