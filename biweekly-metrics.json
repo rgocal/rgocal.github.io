@@ -1,10 +1,10 @@
 {
   "currentMonth": "2026-12",
-  "lastUpdated": "2026-12-17T16:59:51.007Z",
+  "lastUpdated": "2026-12-18T16:32:45.798Z",
   "recordHighMonthlyGain": {
-    "amount": 10,
+    "amount": 16,
     "month": "2026-12",
-    "timestamp": "2026-12-17T16:59:51.007Z"
+    "timestamp": "2026-12-18T16:32:45.798Z"
   },
   "recordHighDailyGain": {
     "amount": 10,
@@ -13,12 +13,12 @@
   },
   "currentMonthGain": {
     "month": "2026-12",
-    "downloadsGained": 10,
+    "downloadsGained": 16,
     "baselineDownloads": 133482,
     "baselineDate": "2026-12-16",
-    "latestDownloads": 133492,
-    "latestDate": "2026-12-17",
-    "collectedDays": 2,
+    "latestDownloads": 133498,
+    "latestDate": "2026-12-18",
+    "collectedDays": 3,
     "missingDaysSoFar": 15
   },
   "periods": {
@@ -157,17 +157,17 @@
       "endDay": 31,
       "status": "partial",
       "statusLabel": "Partial Data",
-      "downloadsGained": 10,
+      "downloadsGained": 16,
       "high": {
         "amount": 10,
         "date": "2026-12-17"
       },
       "low": {
-        "amount": 10,
-        "date": "2026-12-17"
+        "amount": 6,
+        "date": "2026-12-18"
       },
-      "collectedDays": 2,
-      "expectedDays": 3,
+      "collectedDays": 3,
+      "expectedDays": 4,
       "missingDays": 1,
       "days": [
         {
@@ -197,10 +197,10 @@
         {
           "date": "2026-12-18",
           "day": 18,
-          "hasData": false,
-          "status": "upcoming",
-          "totalDownloadsExact": null,
-          "downloadsGained": null
+          "hasData": true,
+          "status": "collected",
+          "totalDownloadsExact": 133498,
+          "downloadsGained": 6
         },
         {
           "date": "2026-12-19",
@@ -325,6 +325,14 @@
       "totalReviews": 947,
       "numberOfApps": 8,
       "timestamp": "2026-12-17T16:59:51.007Z"
+    },
+    {
+      "date": "2026-12-18",
+      "totalDownloadsExact": 133498,
+      "overallRating": 4.1,
+      "totalReviews": 947,
+      "numberOfApps": 8,
+      "timestamp": "2026-12-18T16:32:45.798Z"
     }
   ]
 }
