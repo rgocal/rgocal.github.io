@@ -1,10 +1,10 @@
 {
   "currentMonth": "2026-12",
-  "lastUpdated": "2026-12-24T17:29:13.049Z",
+  "lastUpdated": "2026-12-25T17:26:35.802Z",
   "recordHighMonthlyGain": {
-    "amount": 64,
+    "amount": 76,
     "month": "2026-12",
-    "timestamp": "2026-12-24T17:29:13.049Z"
+    "timestamp": "2026-12-25T17:26:35.802Z"
   },
   "recordHighDailyGain": {
     "amount": 14,
@@ -13,12 +13,12 @@
   },
   "currentMonthGain": {
     "month": "2026-12",
-    "downloadsGained": 64,
+    "downloadsGained": 76,
     "baselineDownloads": 133482,
     "baselineDate": "2026-12-16",
-    "latestDownloads": 133546,
-    "latestDate": "2026-12-24",
-    "collectedDays": 9,
+    "latestDownloads": 133558,
+    "latestDate": "2026-12-25",
+    "collectedDays": 10,
     "missingDaysSoFar": 15
   },
   "periods": {
@@ -157,7 +157,7 @@
       "endDay": 31,
       "status": "partial",
       "statusLabel": "Partial Data",
-      "downloadsGained": 64,
+      "downloadsGained": 76,
       "high": {
         "amount": 14,
         "date": "2026-12-23"
@@ -166,8 +166,8 @@
         "amount": 0,
         "date": "2026-12-22"
       },
-      "collectedDays": 9,
-      "expectedDays": 10,
+      "collectedDays": 10,
+      "expectedDays": 11,
       "missingDays": 1,
       "days": [
         {
@@ -253,10 +253,10 @@
         {
           "date": "2026-12-25",
           "day": 25,
-          "hasData": false,
-          "status": "upcoming",
-          "totalDownloadsExact": null,
-          "downloadsGained": null
+          "hasData": true,
+          "status": "collected",
+          "totalDownloadsExact": 133558,
+          "downloadsGained": 12
         },
         {
           "date": "2026-12-26",
@@ -381,6 +381,14 @@
       "totalReviews": 946,
       "numberOfApps": 8,
       "timestamp": "2026-12-24T17:29:13.049Z"
+    },
+    {
+      "date": "2026-12-25",
+      "totalDownloadsExact": 133558,
+      "overallRating": 4.1,
+      "totalReviews": 947,
+      "numberOfApps": 8,
+      "timestamp": "2026-12-25T17:26:35.802Z"
     }
   ]
 }
