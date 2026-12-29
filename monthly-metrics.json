@@ -1,12 +1,12 @@
 {
   "targetMilestone": 200000,
-  "lastUpdated": "2026-12-28T21:15:53.415Z",
+  "lastUpdated": "2026-12-29T18:25:41.139Z",
   "metrics": [
     {
       "month": "2026-12",
-      "timestamp": "2026-12-28T21:15:53.415Z",
-      "totalDownloads": "133,580",
-      "totalDownloadsExact": 133580,
+      "timestamp": "2026-12-29T18:25:41.139Z",
+      "totalDownloads": "133,587",
+      "totalDownloadsExact": 133587,
       "overallRating": 4.1,
       "numberOfApps": 8,
       "totalReviews": 949,
