@@ -1,10 +1,10 @@
 {
   "currentMonth": "2026-12",
-  "lastUpdated": "2026-12-29T18:25:41.437Z",
+  "lastUpdated": "2026-12-30T23:04:19.360Z",
   "recordHighMonthlyGain": {
-    "amount": 105,
+    "amount": 116,
     "month": "2026-12",
-    "timestamp": "2026-12-29T18:25:41.437Z"
+    "timestamp": "2026-12-30T23:04:19.360Z"
   },
   "recordHighDailyGain": {
     "amount": 14,
@@ -13,12 +13,12 @@
   },
   "currentMonthGain": {
     "month": "2026-12",
-    "downloadsGained": 105,
+    "downloadsGained": 116,
     "baselineDownloads": 133482,
     "baselineDate": "2026-12-16",
-    "latestDownloads": 133587,
-    "latestDate": "2026-12-29",
-    "collectedDays": 14,
+    "latestDownloads": 133598,
+    "latestDate": "2026-12-30",
+    "collectedDays": 15,
     "missingDaysSoFar": 15
   },
   "periods": {
@@ -157,7 +157,7 @@
       "endDay": 31,
       "status": "partial",
       "statusLabel": "Partial Data",
-      "downloadsGained": 105,
+      "downloadsGained": 116,
       "high": {
         "amount": 14,
         "date": "2026-12-23"
@@ -166,8 +166,8 @@
         "amount": 0,
         "date": "2026-12-22"
       },
-      "collectedDays": 14,
-      "expectedDays": 15,
+      "collectedDays": 15,
+      "expectedDays": 16,
       "missingDays": 1,
       "days": [
         {
@@ -293,10 +293,10 @@
         {
           "date": "2026-12-30",
           "day": 30,
-          "hasData": false,
-          "status": "upcoming",
-          "totalDownloadsExact": null,
-          "downloadsGained": null
+          "hasData": true,
+          "status": "collected",
+          "totalDownloadsExact": 133598,
+          "downloadsGained": 11
         },
         {
           "date": "2026-12-31",
@@ -421,6 +421,14 @@
       "totalReviews": 949,
       "numberOfApps": 8,
       "timestamp": "2026-12-29T18:25:41.437Z"
+    },
+    {
+      "date": "2026-12-30",
+      "totalDownloadsExact": 133598,
+      "overallRating": 4.1,
+      "totalReviews": 949,
+      "numberOfApps": 8,
+      "timestamp": "2026-12-30T23:04:19.360Z"
     }
   ]
 }
