@@ -1,10 +1,10 @@
 {
   "currentMonth": "2026-12",
-  "lastUpdated": "2026-12-30T23:04:19.360Z",
+  "lastUpdated": "2026-12-31T18:19:21.066Z",
   "recordHighMonthlyGain": {
-    "amount": 116,
+    "amount": 125,
     "month": "2026-12",
-    "timestamp": "2026-12-30T23:04:19.360Z"
+    "timestamp": "2026-12-31T18:19:21.066Z"
   },
   "recordHighDailyGain": {
     "amount": 14,
@@ -13,12 +13,12 @@
   },
   "currentMonthGain": {
     "month": "2026-12",
-    "downloadsGained": 116,
+    "downloadsGained": 125,
     "baselineDownloads": 133482,
     "baselineDate": "2026-12-16",
-    "latestDownloads": 133598,
-    "latestDate": "2026-12-30",
-    "collectedDays": 15,
+    "latestDownloads": 133607,
+    "latestDate": "2026-12-31",
+    "collectedDays": 16,
     "missingDaysSoFar": 15
   },
   "periods": {
@@ -157,7 +157,7 @@
       "endDay": 31,
       "status": "partial",
       "statusLabel": "Partial Data",
-      "downloadsGained": 116,
+      "downloadsGained": 125,
       "high": {
         "amount": 14,
         "date": "2026-12-23"
@@ -166,8 +166,8 @@
         "amount": 0,
         "date": "2026-12-22"
       },
-      "collectedDays": 15,
-      "expectedDays": 16,
+      "collectedDays": 16,
+      "expectedDays": 17,
       "missingDays": 1,
       "days": [
         {
@@ -301,10 +301,10 @@
         {
           "date": "2026-12-31",
           "day": 31,
-          "hasData": false,
-          "status": "upcoming",
-          "totalDownloadsExact": null,
-          "downloadsGained": null
+          "hasData": true,
+          "status": "collected",
+          "totalDownloadsExact": 133607,
+          "downloadsGained": 9
         }
       ]
     }
@@ -429,6 +429,14 @@
       "totalReviews": 949,
       "numberOfApps": 8,
       "timestamp": "2026-12-30T23:04:19.360Z"
+    },
+    {
+      "date": "2026-12-31",
+      "totalDownloadsExact": 133607,
+      "overallRating": 4.1,
+      "totalReviews": 949,
+      "numberOfApps": 8,
+      "timestamp": "2026-12-31T18:19:21.066Z"
     }
   ]
 }
