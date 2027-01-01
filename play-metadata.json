@@ -2,7 +2,7 @@
   "com.flea.gsd.flea": {
     "description": "A Modern Home Manager and Benchmarking Suite for Launchers",
     "downloads": "10K+",
-    "downloadsExact": "38451",
+    "downloadsExact": "38452",
     "image": "https://play-lh.googleusercontent.com/K6izGnH5T0n5vGJNfePHhkTD8pfv4xVbm8Z9DEAKJeYkpwPTeu4kypuQzpaBcaWL4pRf_8KroZtrKQvll2tWPA",
     "noOfUsersRated": "235",
     "rating": "4.295082092285156",
@@ -33,10 +33,10 @@
   "com.gocalsd.quicktile.launchers": {
     "description": "Switch to a different launcher using a quick tile",
     "downloads": "10K+",
-    "downloadsExact": "21828",
+    "downloadsExact": "21829",
     "image": "https://play-lh.googleusercontent.com/0YWxfkwNhEGlbEI0DhW7jm3SpRS06LGcQJnxrgA53kno9_n2-1YzlFPQUsJeJZF3NmOcxMi173q3pVCaOmzmWQ",
-    "noOfUsersRated": "220",
-    "rating": "4.634146213531494",
+    "noOfUsersRated": "221",
+    "rating": "4.642857074737549",
     "screenshots": [
       "https://play-lh.googleusercontent.com/0YWxfkwNhEGlbEI0DhW7jm3SpRS06LGcQJnxrgA53kno9_n2-1YzlFPQUsJeJZF3NmOcxMi173q3pVCaOmzmWQ=s0-br30=w600-h300",
       "https://play-lh.googleusercontent.com/0YWxfkwNhEGlbEI0DhW7jm3SpRS06LGcQJnxrgA53kno9_n2-1YzlFPQUsJeJZF3NmOcxMi173q3pVCaOmzmWQ=w240-h480-rw",
@@ -77,7 +77,7 @@
   "com.gocalsd.truesight": {
     "description": "A mobile analytics app for Steam and PC users.",
     "downloads": "500+",
-    "downloadsExact": "659",
+    "downloadsExact": "661",
     "image": "https://play-lh.googleusercontent.com/ZpJPysmV6PM6nkd7UAnGo5puZfq22LV4iVHZBH9pli11lCGOsreR_xFlGBVmBnDWxBDw6NjWYWjA19okiHTT",
     "noOfUsersRated": "",
     "rating": "",
@@ -108,7 +108,7 @@
   "com.gocalsd.carpenter": {
     "description": "Meet Carpenter, the icon pack manager you didnt know you needed",
     "downloads": "1K+",
-    "downloadsExact": "1327",
+    "downloadsExact": "1329",
     "image": "https://play-lh.googleusercontent.com/aLrwZ5ZiKGpTGlscpnUHHjAg2R75mHhsP6JewKBhe-e8HCh7WDjGPZg4gUK5NiKb7fxVJYo82NvpoZ_Fgou7Aw",
     "noOfUsersRated": "11",
     "rating": "3.1666667461395264",
@@ -191,7 +191,7 @@
   "com.gocalsd.symphlyx": {
     "description": "A Modernized single screen experience powered by Jetpack Compose",
     "downloads": "50K+",
-    "downloadsExact": "70824",
+    "downloadsExact": "70830",
     "image": "https://play-lh.googleusercontent.com/Lam8fJibxYfnQJnvTfoGCf9rxz03CzqfFNJnF8hPGwBrt1rFOJBiNVflBrRKRbPchBC9qvCl4W_PM6Vb-hsvR5A",
     "noOfUsersRated": "462",
     "rating": "3.8412697315216064",

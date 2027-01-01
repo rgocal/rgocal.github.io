@@ -1,6 +1,6 @@
 {
-  "currentMonth": "2026-12",
-  "lastUpdated": "2026-12-31T18:19:21.066Z",
+  "currentMonth": "2027-01",
+  "lastUpdated": "2027-01-01T18:39:38.230Z",
   "recordHighMonthlyGain": {
     "amount": 125,
     "month": "2026-12",
@@ -12,139 +12,145 @@
     "timestamp": "2026-12-23T17:40:37.383Z"
   },
   "currentMonthGain": {
-    "month": "2026-12",
-    "downloadsGained": 125,
-    "baselineDownloads": 133482,
-    "baselineDate": "2026-12-16",
-    "latestDownloads": 133607,
-    "latestDate": "2026-12-31",
-    "collectedDays": 16,
-    "missingDaysSoFar": 15
+    "month": "2027-01",
+    "downloadsGained": 12,
+    "baselineDownloads": 133607,
+    "baselineDate": "2026-12-31",
+    "latestDownloads": 133619,
+    "latestDate": "2027-01-01",
+    "collectedDays": 1,
+    "missingDaysSoFar": 0
   },
   "periods": {
     "firstHalf": {
       "label": "First 2 Weeks",
-      "rangeLabel": "Dec 1 – Dec 14",
+      "rangeLabel": "Jan 1 – Jan 14",
       "startDay": 1,
       "endDay": 14,
-      "status": "loss",
-      "statusLabel": "Missing Data (Loss)",
-      "downloadsGained": null,
-      "high": null,
-      "low": null,
-      "collectedDays": 0,
-      "expectedDays": 14,
-      "missingDays": 14,
+      "status": "complete",
+      "statusLabel": "Complete",
+      "downloadsGained": 12,
+      "high": {
+        "amount": 12,
+        "date": "2027-01-01"
+      },
+      "low": {
+        "amount": 12,
+        "date": "2027-01-01"
+      },
+      "collectedDays": 1,
+      "expectedDays": 1,
+      "missingDays": 0,
       "days": [
         {
-          "date": "2026-12-01",
+          "date": "2027-01-01",
           "day": 1,
-          "hasData": false,
-          "status": "missing",
-          "totalDownloadsExact": null,
-          "downloadsGained": null
+          "hasData": true,
+          "status": "collected",
+          "totalDownloadsExact": 133619,
+          "downloadsGained": 12
         },
         {
-          "date": "2026-12-02",
+          "date": "2027-01-02",
           "day": 2,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-03",
+          "date": "2027-01-03",
           "day": 3,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-04",
+          "date": "2027-01-04",
           "day": 4,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-05",
+          "date": "2027-01-05",
           "day": 5,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-06",
+          "date": "2027-01-06",
           "day": 6,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-07",
+          "date": "2027-01-07",
           "day": 7,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-08",
+          "date": "2027-01-08",
           "day": 8,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-09",
+          "date": "2027-01-09",
           "day": 9,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-10",
+          "date": "2027-01-10",
           "day": 10,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-11",
+          "date": "2027-01-11",
           "day": 11,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-12",
+          "date": "2027-01-12",
           "day": 12,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-13",
+          "date": "2027-01-13",
           "day": 13,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-14",
+          "date": "2027-01-14",
           "day": 14,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         }
@@ -152,159 +158,153 @@
     },
     "secondHalf": {
       "label": "Last 2 Weeks",
-      "rangeLabel": "Dec 15 – Dec 31",
+      "rangeLabel": "Jan 15 – Jan 31",
       "startDay": 15,
       "endDay": 31,
-      "status": "partial",
-      "statusLabel": "Partial Data",
-      "downloadsGained": 125,
-      "high": {
-        "amount": 14,
-        "date": "2026-12-23"
-      },
-      "low": {
-        "amount": 0,
-        "date": "2026-12-22"
-      },
-      "collectedDays": 16,
-      "expectedDays": 17,
-      "missingDays": 1,
+      "status": "upcoming",
+      "statusLabel": "Upcoming",
+      "downloadsGained": null,
+      "high": null,
+      "low": null,
+      "collectedDays": 0,
+      "expectedDays": 0,
+      "missingDays": 0,
       "days": [
         {
-          "date": "2026-12-15",
+          "date": "2027-01-15",
           "day": 15,
           "hasData": false,
-          "status": "missing",
+          "status": "upcoming",
           "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-16",
+          "date": "2027-01-16",
           "day": 16,
-          "hasData": true,
-          "status": "baseline",
-          "totalDownloadsExact": 133482,
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
           "downloadsGained": null
         },
         {
-          "date": "2026-12-17",
+          "date": "2027-01-17",
           "day": 17,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133492,
-          "downloadsGained": 10
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-18",
+          "date": "2027-01-18",
           "day": 18,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133498,
-          "downloadsGained": 6
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-19",
+          "date": "2027-01-19",
           "day": 19,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133503,
-          "downloadsGained": 5
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-20",
+          "date": "2027-01-20",
           "day": 20,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133514,
-          "downloadsGained": 11
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-21",
+          "date": "2027-01-21",
           "day": 21,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133527,
-          "downloadsGained": 13
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-22",
+          "date": "2027-01-22",
           "day": 22,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133527,
-          "downloadsGained": 0
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-23",
+          "date": "2027-01-23",
           "day": 23,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133541,
-          "downloadsGained": 14
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-24",
+          "date": "2027-01-24",
           "day": 24,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133546,
-          "downloadsGained": 5
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-25",
+          "date": "2027-01-25",
           "day": 25,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133558,
-          "downloadsGained": 12
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-26",
+          "date": "2027-01-26",
           "day": 26,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133569,
-          "downloadsGained": 11
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-27",
+          "date": "2027-01-27",
           "day": 27,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133575,
-          "downloadsGained": 6
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-28",
+          "date": "2027-01-28",
           "day": 28,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133580,
-          "downloadsGained": 5
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-29",
+          "date": "2027-01-29",
           "day": 29,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133587,
-          "downloadsGained": 7
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-30",
+          "date": "2027-01-30",
           "day": 30,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133598,
-          "downloadsGained": 11
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         },
         {
-          "date": "2026-12-31",
+          "date": "2027-01-31",
           "day": 31,
-          "hasData": true,
-          "status": "collected",
-          "totalDownloadsExact": 133607,
-          "downloadsGained": 9
+          "hasData": false,
+          "status": "upcoming",
+          "totalDownloadsExact": null,
+          "downloadsGained": null
         }
       ]
     }
@@ -437,6 +437,14 @@
       "totalReviews": 949,
       "numberOfApps": 8,
       "timestamp": "2026-12-31T18:19:21.066Z"
+    },
+    {
+      "date": "2027-01-01",
+      "totalDownloadsExact": 133619,
+      "overallRating": 4.1,
+      "totalReviews": 950,
+      "numberOfApps": 8,
+      "timestamp": "2027-01-01T18:39:38.230Z"
     }
   ]
 }
