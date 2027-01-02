@@ -2,32 +2,26 @@
   "enabled": true,
   "items": [
   {
-      "label": "GocalSD Site Maintenance",
-      "description": "Site maintenance should be concluded for the year. There should be a few more things we need to do with the mobile app but it shouldn't affect your browser experience. GSD Mobile can be downloaded from our socials page!",
-      "startingYear": 2026,
+      "label": "GocalSD 2027",
+      "description": "Let's welcome 2027 with open arms and brand new projects, followers and events!",
+      "startingYear": 2027,
       "expectedReleaseYear": 2027
     },
    {
-      "label": "Project Drosera",
-      "description": "A launcher tailored to gamers for handhelds, tablets and android tv devices. ",
-      "startingYear": 2023,
+      "label": "Sapphyx Launcher",
+      "description": "Our own vision of pixel launcher will be available in 2027. Based off of GCA Launcher technology and source code.",
+      "startingYear": 2027,
       "expectedReleaseYear": 2027
     },
     {
       "label": "GCA Launcher V3",
-      "description": "Open Beta now available on Google Play!",
+      "description": "Officially launching soon! The open beta on Google Play is still available! Join the free ride while it last!",
       "startingYear": 2018,
       "expectedReleaseYear": 2027
     },
     {
-      "label": "Bionx Live Wallpaper lite",
-      "description": "A lite version of the apk is now available to download from the downloads section. Enjoy and share with friends!",
-      "startingYear": 2026,
-      "expectedReleaseYear": 2027
-    },
-    {
       "label": "Bionx Live Wallpaper",
-      "description": "We launched a live wallpaper this weekend taking inspiration from the Droid x live wallpaper. There may be a few bugs we need to work out during release. A free version will be available to download from GocalSD in the future.",
+      "description": "We launched a new live wallpaper on Google Play and you can grab a free lite version on the site!",
       "startingYear": 2026,
       "expectedReleaseYear": 2027
     },
@@ -35,12 +29,6 @@
       "label": "Aisle Up",
       "description": "I will be officially launching my grocery app! A new update will be published before the end of the year to start 2027 with a new official launch.",
       "startingYear": 2026,
-      "expectedReleaseYear": 2027
-    },
-{
-      "label": "FOSS Launcher Project",
-      "description": "In 2027, I will begin work on a vanilla android launcher that will use technology built from GCA Launcher that will take on Launcher3 as an open source alternative. This source will only be handed to trusted devs and be a collaboration project. The progress made in this project will also reflect progress on GCA Launcher. Both of them have their reason to exist. Depending on how it's maintained, it may just be a github project",
-      "startingYear": 2027,
       "expectedReleaseYear": 2027
     }
   ]
